@@ -1,0 +1,165 @@
+# The brand's identity spec. SINGLE SOURCE OF TRUTH.
+# Rule: if a fact about THIS brand is true anywhere else (skill, content, email),
+# it must come from here. Edit here, never in copies.
+# This is a FICTIONAL example brand ("CoopLedger") to illustrate the schema —
+# swap every field for your own.
+
+identity:
+  brand_name: coopledger
+  display_name: CoopLedger
+  status: LIVE              # idea | building | LIVE | paused | stopped
+  since: 2026-01-01
+  model: media-first (audience first, monetization layered on top)
+  goal: 10,000 $/month net within 12 months
+  current_milestone: "Sprint 1 — first 100 subscribers with a real quality signal"
+
+# ---------------------------------------------------------------
+# WHO THIS IS FOR
+# ---------------------------------------------------------------
+audience:
+  target: Small worker co-ops and collectives (5-50 members) doing their own bookkeeping
+  language: english
+  distinguishing_trait: >
+    Two audiences in one: the treasurer who touches the books, and the member-owners
+    who vote on the numbers but never open a spreadsheet. Content that speaks only
+    to one side misses half the audience.
+  where_they_live: [twitter, linkedin, discord]
+
+  # The unfair advantage. Never dilute this.
+  founder_angle: >
+    Founder ran books for two failed co-ops before learning what actually breaks trust
+    in shared-ownership accounting. Lived credibility on both the "doing the books" and
+    "trusting the books" side.
+
+  pain_points:
+    - id: opaque-numbers
+      customer_words: "Nobody but the treasurer understands where the money actually went."
+      emotion: distrust, exclusion
+    - id: spreadsheet-fragility
+      customer_words: "One person leaves and we lose the only person who understood the sheet."
+      emotion: fear, fragility
+      anchored_fact: "Est. 60%+ of small co-ops run finances in a single unshared spreadsheet (internal survey, fictional)"
+    - id: audit-anxiety
+      customer_words: "Annual audit season is when everyone panics."
+      emotion: dread
+  # NOTE: these are HYPOTHESES from research, not yet field-validated.
+  # The moment a real reply/DM arrives, it takes priority. See measurement.feedback_loop.
+
+# ---------------------------------------------------------------
+# WHAT WE SAY AND HOW
+# ---------------------------------------------------------------
+message:
+  thesis: financial transparency as a trust-building practice, not a compliance chore
+
+  posture:
+    principle: >
+      Transparency = giving members POWER to understand, not a defensive "we have nothing
+      to hide." The defensive register makes the reader suspicious by default. The
+      empowering register makes them capable. Same information, opposite reader stance.
+    test_to_apply: >
+      For every piece: "does this make the reader more capable, or does it remind them
+      to be suspicious?" If the latter, rewrite.
+    avoid: [gatekeeping jargon, guilt-tripping treasurers, fear as the primary driver]
+    prefer: [plain numbers, shared vocabulary, member agency]
+
+  pillars:
+    - id: UNDERSTAND
+      what: Why co-op books look the way they do, explained without accountant jargon.
+      monetizable: false
+    - id: SHARE
+      what: Practical ways to make the books legible to non-treasurers.
+      monetizable: true
+    - id: AUDIT-READY
+      what: Turning audit season from panic into a non-event.
+      monetizable: true
+    - id: COMMUNITY
+      what: Member stories, Q&A, co-op news.
+      monetizable: false
+
+  tone:
+    posture: "The treasurer friend who's been through it, not the accountant who talks down."
+    informal_address: true
+    rules:
+      - Zero unexplained jargon (if a technical term appears, define it in one sentence).
+      - Always a number, a real example, or a story.
+      - Name the pain before proposing anything.
+      - State the risks. Credibility beats short-term conversion.
+      - Short sentences.
+
+# ---------------------------------------------------------------
+# RED LINES — blocking, non-negotiable
+# Crossing these turns you into a regulated financial/audit service.
+# ---------------------------------------------------------------
+guardrails:
+  forbidden:
+    - Personalized recommendations ("your co-op should structure X this way").
+    - Guaranteeing audit outcomes or compliance status.
+    - Presenting yourself as a licensed accountant or auditor.
+    - Touching, holding, or routing anyone's funds.
+  allowed:
+    - General education and sourced factual comparisons.
+    - Personal experience clearly labeled as such.
+    - Referrals to licensed bookkeepers/accountants via a disclosed affiliate link.
+  mandatory_disclaimer: >
+    This is general information, not personalized financial or audit advice.
+    Check your co-op's specific situation with a licensed professional.
+
+# ---------------------------------------------------------------
+# MONETIZATION (nothing active today — deliberate)
+# ---------------------------------------------------------------
+monetization:
+  status: INACTIVE
+  rule: "No affiliate link before trust is established. Grow the list first."
+  ideas:
+    - pillar: SHARE      -> affiliate: shared-ledger tools for co-ops
+    - pillar: AUDIT-READY -> affiliate: co-op-friendly bookkeeping software
+
+# ---------------------------------------------------------------
+# THE FUNNEL (where people go)
+# ---------------------------------------------------------------
+funnel:
+  path: Content (X/LinkedIn) -> signup form -> Email 1 (delivers lead magnet) -> 5-email sequence -> newsletter
+  email_tool: (your ESP)
+  lead_magnet: "The 5-question audit-readiness checklist for small co-ops"
+  utm:
+    format: "?utm_source=<channel>&utm_medium=social&utm_campaign=lead-magnet"
+    channels: [twitter, linkedin, bio]
+
+# ---------------------------------------------------------------
+# WHAT WE MEASURE
+# ---------------------------------------------------------------
+measurement:
+  golden_rule: "1 number tracked every week beats 20 numbers tracked never."
+  current_milestone: >
+    Sprint 1 = 100 subscribers, a measurable subset of which shows real pain
+    expressed, not just an open rate. 100 inert emails is a disguised failure.
+  sprint_1_targets:
+    sequence_open_rate: "> 40%"
+    reply_rate: ">= 1 reply / 10 subscribers"
+  feedback_loop: >
+    After each content batch: collect replies/DMs/comments, feed them back as
+    PRIORITY input for the next round, above generic research. These are the
+    exact words of real prospects. The most frequent pain = next topic.
+
+# ---------------------------------------------------------------
+# PROTECTED ASSETS — nothing an agent regenerates or overwrites
+# (equivalent of .openapi-generator-ignore)
+# ---------------------------------------------------------------
+protected_assets:
+  - file: welcome-sequence.md
+    reason: Contains the founder's personal story (Email 2). Unique asset, must stay authentic. An agent cannot invent it.
+  - file: audit-readiness-checklist.pdf
+    reason: Live asset already in subscribers' hands. Editing it breaks a live link.
+  - folder: logos/
+    reason: Approved brand identity.
+  - by_hand_only:
+      - Creating accounts, credentials, passwords.
+      - The founder's personal story.
+      - Clicking "publish" / "send".
+
+# ---------------------------------------------------------------
+# WHO READS THIS SPEC
+# ---------------------------------------------------------------
+consumers:
+  - skill: spec-driven-content-engine
+    role: "Generates X thread / LinkedIn post / newsletter. Must read this spec instead of holding its own copy of any of this."
